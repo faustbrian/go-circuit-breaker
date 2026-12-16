@@ -200,7 +200,7 @@ type Timer interface {
 // must not retain Context, Result, or Err after returning.
 type Completion struct {
 	// Context is the operation caller context, borrowed for classifier use only.
-	Context context.Context
+	Context context.Context //glippy:ignore-line context/no-stored-context -- the classifier borrows the caller's context for one synchronous call and must not retain it
 	// Result is the original operation result; do not retain it.
 	Result any
 	// Err is the original operation error, not a redacted diagnostic; do not retain it.

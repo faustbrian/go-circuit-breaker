@@ -280,7 +280,7 @@ func (p *Permit) Complete(outcome Outcome, slow bool) error {
 	jitterSample := b.jitterSample()
 	if clockPanic != nil {
 		_ = p.completeAt(outcome, slow, p.admissionTime(), jitterSample)
-		panic(clockPanic)
+		panic(clockPanic) //glippy:ignore-line lifecycle/no-process-control -- re-raise the injected clock's panic after settling the permit, so the caller sees the original failure
 	}
 	return p.completeAt(outcome, slow, now, jitterSample)
 }
@@ -366,7 +366,7 @@ func (p *Permit) Cancel() error {
 	now, clockPanic := safeClockNow(b.config.clock)
 	if clockPanic != nil {
 		_ = p.cancelAt(p.admissionTime())
-		panic(clockPanic)
+		panic(clockPanic) //glippy:ignore-line lifecycle/no-process-control -- re-raise the injected clock's panic after settling the permit, so the caller sees the original failure
 	}
 	return p.cancelAt(now)
 }
@@ -587,7 +587,7 @@ func modeReason(mode Mode) TransitionReason {
 	case ModeNormal:
 		return ReasonReleased
 	default:
-		panic("breaker: unreachable mode")
+		panic("breaker: unreachable mode") //glippy:ignore-line lifecycle/no-process-control -- invariant check: every enum value is handled above, so this panic marks a programming error
 	}
 }
 
@@ -645,7 +645,7 @@ func (b *Breaker) openDurationLocked(jitterSample float64) time.Duration {
 			}
 		}
 	default:
-		panic("breaker: unreachable open duration policy")
+		panic("breaker: unreachable open duration policy") //glippy:ignore-line lifecycle/no-process-control -- invariant check: every enum value is handled above, so this panic marks a programming error
 	}
 	return b.jitterDuration(duration, jitterSample)
 }

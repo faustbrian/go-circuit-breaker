@@ -30,7 +30,7 @@ func Execute[T any](
 	started, clockPanic := safeClockNow(b.config.clock)
 	if clockPanic != nil {
 		_ = permit.cancelAt(permit.admissionTime())
-		panic(clockPanic)
+		panic(clockPanic) //glippy:ignore-line lifecycle/no-process-control -- re-raise the injected clock's panic after settling the permit, so the caller sees the original failure
 	}
 
 	defer func() {
@@ -46,14 +46,14 @@ func Execute[T any](
 				finished,
 				b.jitterSample(),
 			)
-			panic(panicValue)
+			panic(panicValue) //glippy:ignore-line lifecycle/no-process-control -- re-raise the operation's own panic after recording its outcome, so the caller sees the original failure
 		}
 	}()
 
 	result, operationErr = operation(ctx)
 	finished, clockPanic := safeClockNow(b.config.clock)
 	if clockPanic != nil {
-		panic(clockPanic)
+		panic(clockPanic) //glippy:ignore-line lifecycle/no-process-control -- re-raise the injected clock's panic after settling the permit, so the caller sees the original failure
 	}
 	duration := elapsed(finished, started)
 	outcome := b.config.classifier(Completion{
