@@ -44,6 +44,34 @@
       "count": 4
     },
     {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "breaker.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "509bac1bb4c23f7903bcbe881e6c21a4952a03750035ae1abb45326882900eac",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "breaker.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "70c58955624813efabee34211f1c36dfdf5c871f9945930612d647f9bbd816b3",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "breaker.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "f2da4830c2897ab41fa3c127d3f23a1fa6e7447f7a3dba7660621e61ac75579d",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "breaker.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "f92bbab7e2ec8846d42581507f575f045f33efcdd7186e357db75fc58c4efbbc",
+      "count": 1
+    },
+    {
       "rule_id": "missing-enum-switch-case",
       "path": "breaker.go",
       "message_key": "missing-cases",
@@ -90,6 +118,13 @@
       "path": "collaborator_reentrancy_test.go",
       "message_key": "nil-field-access",
       "source_fingerprint": "0676892a5026798bb64518fe169ff6b2b58095118d10d23232d159506be55aa2",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-stored-context",
+      "path": "config.go",
+      "message_key": "nostoredcontext",
+      "source_fingerprint": "b6774caee2bc358b12d8504be51f0e0d58dfcbc277d5375a0328dc5260343ac0",
       "count": 1
     },
     {
@@ -217,6 +252,20 @@
       "message_key": "resource-not-closed",
       "source_fingerprint": "d856ed2bb31be99fc532a12c217080ffcbdd73553238e83896696b33ea5084d7",
       "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "execute.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "102efea77796c9d5409373ed09a9ca866c87a65f1462da2d74ece304de53cb21",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "execute.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "d2ddb3ba49c473c4d490506f6e76a369a0757d779533a16e21423c1797106f95",
+      "count": 2
     },
     {
       "rule_id": "resource-not-closed",
