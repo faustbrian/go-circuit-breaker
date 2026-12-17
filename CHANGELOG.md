@@ -5,7 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## 1.1.0 - 2026-10-22
+
+### Changed
+
+- Publish the current source and documentation with a fresh immutable tag.
+- Build with Go 1.27.3 to address GO-2026-6809 in `crypto/x509`.
+  Consumers should use Go 1.27.3 or newer.
+
+## [Unreleased]
 
 ### Changed
 
@@ -17,16 +25,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   baselines, the selected-assurance workflow, `verification/package.mk`,
   `scripts/check-compatibility.sh` and the `.verification` evidence are
   removed.
-
-## 1.1.0 - 2026-10-22
-
-### Changed
-
-- Publish the current source and documentation with a fresh immutable tag.
-- Build with Go 1.27.3 to address GO-2026-6809 in `crypto/x509`.
-  Consumers should use Go 1.27.3 or newer.
-
-## [Unreleased]
 
 ### Documentation
 
