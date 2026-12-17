@@ -5,34 +5,24 @@
 ## Reproducible commands
 
 Ordinary development starts with `go test ./...` or a focused test selector.
-The public verifier declared in `.golib.yaml` supplies the bounded local route:
+`scripts/check.sh` runs the same checks as CI:
 
 ```sh
-make inventory
-make check
-make ci
+scripts/check.sh
 ```
 
-`make check` and `make ci` run bounded local checks, including one named race
-selection for half-open capacity, exactly-once completion, canceled-timer cleanup
-and observer drain. They do not run mutation or repeated lifecycle campaigns.
-Documentation changes select relevant structure, links and executable examples;
-security, workflow trust and failed required results remain enforced.
-
-`make check-full` retains full assurance selected for a material risk or release
-boundary. The configured full coverage threshold, repeated lifecycle operations
-and original fuzz budgets are unchanged. Seven fuzz targets cover configuration
+It runs `go vet`, race-enabled tests, glippy, govulncheck and gosec for every
+module. CI also runs the documentation check, repeats the timer, observer and
+stopped-timer lifecycle tests ten times, and runs a short fuzz smoke for each
+fuzz target. Seven fuzz targets cover configuration
 and resource bounds, execution outcomes/durations, permit/admin/observer sequences, count
 reference parity, and arbitrary time movement against an independent
 wide-integer model. Deterministic tests cover transition tables, ratios,
 concurrency, fake timers, injected-callback reentrancy/panic, observer
 reentrancy/panic, permit expiry, open-expiry operator races, and
-reference-model divergence. Explicit full lifecycle checks repeat timer
-cancellation, stopped-timer retention and observer shutdown. Focused 2s active
-fuzzing, optional one-package mutation and composition commands are documented in
-[CONTRIBUTING.md](../CONTRIBUTING.md#verification). Relevant release qualification
-uses `golib release dry-run --module .`; a bounded local pass is not release
-qualification and CI-only changes do not require a module release.
+reference-model divergence. Focused 2s active fuzzing and composition commands
+are documented in [CONTRIBUTING.md](../CONTRIBUTING.md#verification). CI-only
+changes do not require a module release.
 
 ## Benchmark baseline
 
@@ -51,8 +41,8 @@ Recorded 2026-07-15 using Go 1.26.5, darwin/arm64, Apple M4 Max,
 | TimeRollover | 9.874 | 0 | 0 |
 | TimeSnapshot | 179.5 | 0 | 0 |
 
-These are regression evidence, not cross-machine latency guarantees. Explicit
-full assurance retains benchmark smoke; maintainers compare stable-runner history
+These are regression evidence, not cross-machine latency guarantees.
+Maintainers compare stable-runner history
 before release when performance is affected. Targeted profiling uses Go's native
 benchmark selectors and CPU, allocation and mutex profile flags; inspect the
 result with `go tool pprof`. Generated profiles are disposable evidence artifacts
@@ -85,9 +75,9 @@ their own atomic storage.
 The production module and its packages have no third-party module dependency.
 The nested consumer-integration test module pins `jsonrpc` without adding it
 to the production graph.
-The verifier retains applicable vulnerability, secret and license checks.
-Ordinary changed-input scans do not substitute for full tree/history scans
-selected at a release or other relevant integrity boundary. GO-SAFETY-1 rejects
+CI runs govulncheck, gosec, gitleaks and dependency review. Changed-commit
+secret scans do not substitute for the full-history scan the weekly schedule
+runs. GO-SAFETY-1 rejects
 production `unsafe`, cgo,
 `go:linkname`, and finalizers. Workflows use minimal permissions and
 commit-pinned actions; pull requests receive dependency review. Tagged source
@@ -97,8 +87,8 @@ archives have SHA-256 checksums and GitHub artifact attestations.
 
 Go 1.27.0 remains the public module minimum; CI uses the patched Go 1.27.2
 producer. The exported API is the
-stable v1 baseline. The verifier's explicit full/API qualification consumes the
-configured `api/baseline.txt` compatibility contract. Public API changes also
+stable v1 baseline. CI compares the exported API with the pull request's base using
+apidiff. Public API changes also
 require affected semantic and direct-consumer assertions; a structural API
 comparison alone does not prove them. Exported types, defaults, state
 transitions, timing, classification, snapshots, and error identity are semantic

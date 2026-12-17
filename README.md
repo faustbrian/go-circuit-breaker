@@ -105,12 +105,10 @@ totals.
 
 ## Development
 
-Start with `go test ./...` or a focused package/test selector. `make check` and
-`make ci` use bounded checks with the public verifier declared in `.golib.yaml`,
-including named race assertions for half-open capacity, completion accounting,
-canceled timers and observer shutdown. See
-[contributor verification](CONTRIBUTING.md#verification) for focused fuzzing,
-optional local mutation and explicit full/release qualification.
+Start with `go test ./...` or a focused package/test selector.
+`scripts/check.sh` runs the same checks as CI. See
+[contributor verification](CONTRIBUTING.md#verification) for focused fuzzing
+and composition checks.
 
 ## Documentation
 
@@ -128,10 +126,6 @@ optional local mutation and explicit full/release qualification.
 - [Security policy](SECURITY.md) and [contribution guide](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
 
-For ecosystem-wide selection and ownership guidance, see the versioned
-[Golib ecosystem index](https://github.com/faustbrian/go-library-tools/tree/531e4db50fd81a7201257a7b488a0cf22d333aca/docs/ecosystem)
-and its [Resilience family](https://github.com/faustbrian/go-library-tools/blob/v1.4.0/docs/ecosystem/design-language.md#package-families-and-selection).
-
 ## Installation and support
 
 ```sh
@@ -144,8 +138,3 @@ compatibility policy. This project is licensed under the MIT License.
 ## Documentation navigation
 
 [Complete documentation map](docs/README.md#complete-documentation-map) · [Current source package map](docs/package-map.md)
-
-Use the [versioned ecosystem entry](https://github.com/faustbrian/go-library-tools/tree/531e4db50fd81a7201257a7b488a0cf22d333aca/docs/ecosystem) for package
-selection. The [frozen compatibility cohort](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/compatibility-sets.md)
-is separate from current package releases and unpublished source changes.
-Adopting them does not silently update that cohort.

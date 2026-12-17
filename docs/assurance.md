@@ -15,7 +15,7 @@ configuration and policy types, state/mode/outcome enums, transition events,
 observer policies, typed errors, sentinel errors, and resource limits. The
 `window` package exports bounded count/time windows, records, classes,
 snapshots, constructors, and limits. The `breakertest` package exports a fake
-clock/timer, transition recorder, and scripted classifier. The `make docs`
+clock/timer, transition recorder, and scripted classifier. The `scripts/check-docs.sh`
 package-by-package `go doc` output is the authoritative symbol inventory and a
 release gate.
 

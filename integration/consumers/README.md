@@ -1,8 +1,8 @@
 # Circuit-breaker consumer integration
 
 This internal, non-releasable interoperability harness proves how applications
-compose the public circuit-breaker API with `database/sql` and the Golib
-JSON-RPC client. It owns executable cross-module evidence only; it does not own
+compose the public circuit-breaker API with `database/sql` and the go-jsonrpc
+client. It owns executable cross-module evidence only; it does not own
 production APIs, protocol policy, retries, database drivers, transports, or
 application configuration.
 
@@ -27,13 +27,13 @@ discovery explicitly:
 GOWORK=off go test ./...
 ```
 
-From the repository root, the aggregate gate performs module-isolated,
-pinned-release verification for this harness. The shared tooling runs module
-commands with `GOWORK=off`, so the harness does not resolve the workspace's local
-circuit-breaker source:
+From the repository root, `scripts/check.sh` builds and tests this harness
+through a temporary `go.work`, against the circuit-breaker source at the same
+commit. To test it against the pinned released core instead, run it with the
+workspace off:
 
 ```sh
-make check
+(cd integration/consumers && GOWORK=off go test ./...)
 ```
 
 Both tests are deterministic and require no network service, database server,
@@ -119,6 +119,4 @@ contribution guidance; security reports must use the private reporting path.
 - [Contributing and testing](../../CONTRIBUTING.md)
 - [Repository changelog](../../CHANGELOG.md)
 - [License](../../LICENSE)
-- [Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.5.3/docs/ecosystem/README.md)
-- [Resilience family guidance](https://github.com/faustbrian/go-library-tools/blob/v1.5.3/docs/ecosystem/design-language.md#package-families-and-selection)
 - [Public circuit-breaker API reference](https://pkg.go.dev/github.com/faustbrian/go-circuit-breaker)

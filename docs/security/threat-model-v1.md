@@ -26,7 +26,7 @@ observer data, half-open sample accounting, and non-secret diagnostics. This
 is a process-local health/admission policy, not a concurrency limiter, global
 registry, distributed coordination system, retry engine, or deadline enforcer.
 
-Direct owned consumers declared in `modules.json` include bulkhead and
+Direct owned consumers include bulkhead and
 fault-injection resilience tests, HTTP client, HTTP middleware sibling tests,
 localized, service adoption/reference tests, and the nested consumer harness.
 They use public admission/classification contracts; documentation-only changes
